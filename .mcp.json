@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "optima-bags": {
+      "type": "http",
+      "url": "https://mcp.optimabags.com/api/mcp/chatgpt"
+    }
+  }
+}

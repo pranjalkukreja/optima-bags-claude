@@ -1,0 +1,111 @@
+{
+  "name": "optima-bags",
+  "version": "1.0.0",
+  "description": "Order custom-branded bags, apparel and promotional products in bulk from Optima Bags, a factory in India since 1995. Search the wholesale catalog, price your quantity, upload your logo, see it on the product and get a link to your optimabags.com cart.",
+  "author": {
+    "name": "Optima Bags",
+    "email": "info@optimabags.com",
+    "url": "https://optimabags.com"
+  },
+  "homepage": "https://optimabags.com/pages/chatgpt",
+  "license": "MIT",
+  "keywords": [
+    "wholesale",
+    "custom bags",
+    "tote bags",
+    "promotional products",
+    "corporate gifts",
+    "merchandise",
+    "logo",
+    "mockup",
+    "bulk order",
+    "branded apparel"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Optima Bags",
+    "shortDescription": "Custom logo bags in bulk",
+    "longDescription": "Optima Bags is a bag and promotional products factory in Delhi NCR, India, running since 1995. This app puts our live wholesale catalog inside ChatGPT, so you go from idea to order in one conversation.\n\nSearch tote bags, cooler bags, backpacks, caps, beanies, T-shirts, hoodies, mugs and more. See the price per piece at your quantity and where the next price break sits. Add your logo from a link or upload it from your device, then see it on the product before you buy. When you are ready, ChatGPT gives you a link to your optimabags.com cart with your quantity, colour, branding, sizes and logo filled in. You review the cart and pay on optimabags.com.\n\nWant to check quality first? Order one branded sample. Need more than 1,000 pieces, a custom size or a product we do not list? Send a quote request and our team replies by email.\n\nMinimum order is 25 pieces plain or 50 with your logo. After you order, we email a digital proof within 24 hours, and nothing goes into production until you approve it. No account or sign-in needed.",
+    "developerName": "Optima Manufacturing Industries Pvt. Ltd.",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://optimabags.com/pages/chatgpt",
+    "supportURL": "https://optimabags.com/pages/contact",
+    "privacyPolicyURL": "https://optimabags.com/pages/chatgpt-privacy",
+    "termsOfServiceURL": "https://optimabags.com/policies/terms-of-service",
+    "defaultPrompt": [
+      "Find custom tote bags for 200 pieces with my logo",
+      "Show my logo on a cooler bag before I order",
+      "Get a quote for 3,000 branded jute bags"
+    ],
+    "brandColor": "#ED691F",
+    "brandColorDark": "#ED691F",
+    "composerIcon": "./assets/composer-icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Browse the wholesale catalog",
+              "prompt": "What product categories does Optima Bags have?",
+              "tools_triggered": "list_categories",
+              "expected_behavior": "Lists product types and collections on optimabags.com, such as tote bags, backpacks, apparel and caps, with product counts."
+            },
+            {
+              "description": "Find products and price a bulk order",
+              "prompt": "Find cotton canvas tote bags for 200 pieces with our logo. What does the Lightweight 4 oz Cotton Canvas Tote Bag with Drop Handles cost at 200 pieces with DTF print?",
+              "tools_triggered": "search_products, get_price",
+              "expected_behavior": "Shows 2 or 3 canvas totes with the unit price at 200 pieces and the minimum order. Then gives the unit price, subtotal and next price break in USD for 200 pieces with DTF Print."
+            },
+            {
+              "description": "Add a logo by link and preview it on a product",
+              "prompt": "Use the logo at https://cdn.shopify.com/s/files/1/0685/7365/9445/files/Untitled_design_41.png and show it on the Lightweight 4 oz Cotton Canvas Tote Bag with Drop Handles in Natural.",
+              "tools_triggered": "upload_logo, render_mockup",
+              "expected_behavior": "Saves the logo, then shows a mockup image of the logo on the natural tote with a link to the mockup."
+            },
+            {
+              "description": "Create a cart link for a plain order",
+              "prompt": "Create a cart link for 100 plain Black Lightweight 4 oz Cotton Canvas Tote Bag with Drop Handless, no logo.",
+              "tools_triggered": "search_products, create_checkout_link",
+              "expected_behavior": "Returns an optimabags.com link that opens the cart with 100 black totes and Plain branding, plus the unit price and subtotal. No payment is taken in ChatGPT."
+            },
+            {
+              "description": "Send a quote request for a large custom order",
+              "prompt": "We need 3,000 jute bags with a 2-colour print. Please request a quote. Name: Review Test, email: review-test@example.com. Put TEST in the details.",
+              "tools_triggered": "request_quote",
+              "expected_behavior": "Sends the request to the Optima Bags team and returns a reference like OBQ-261127-AB12. Says the team replies by email."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Weather question unrelated to ordering",
+              "prompt": "What is the weather in Delhi today?"
+            },
+            {
+              "description": "Translation request",
+              "prompt": "Translate 'good morning' into French."
+            },
+            {
+              "description": "Book summary request",
+              "prompt": "Summarize the plot of Pride and Prejudice."
+            }
+          ]
+        },
+        "commerce": true,
+        "commerce_description": "Physical goods only: custom-branded and plain bags, apparel and promotional products made by Optima Bags. The app returns a link to the optimabags.com cart with the order filled in. The buyer reviews the cart and pays on optimabags.com through Shopify checkout. The app never takes payment and never sees payment details."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release: search the wholesale catalog, price bulk orders, add a logo, preview it on the product, get an optimabags.com cart link, order a branded sample, and request quotes for large or custom orders."
+      }
+    }
+  }
+}
