@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "optima-wholesale": {
+      "type": "http",
+      "url": "https://mcp.optimabags.com/api/mcp/wholesale"
+    }
+  }
+}
