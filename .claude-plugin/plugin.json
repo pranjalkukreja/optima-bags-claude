@@ -9,7 +9,11 @@
     "url": "https://optimabags.com"
   },
   "homepage": "https://optimabags.com/pages/claude",
+  "documentationUrl": "https://optimabags.com/pages/claude",
+  "supportUrl": "https://optimabags.com/pages/contact",
+  "repository": "https://github.com/pranjalkukreja/optima-bags-claude",
   "privacyPolicyUrl": "https://optimabags.com/pages/claude-privacy",
+  "termsOfServiceUrl": "https://optimabags.com/policies/terms-of-service",
   "license": "MIT",
   "keywords": [
     "wholesale",
