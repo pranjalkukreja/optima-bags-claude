@@ -1,8 +1,8 @@
 {
   "name": "optima-bags",
   "displayName": "Optima Bags",
-  "version": "1.0.0",
-  "description": "Order custom-branded bags, apparel and promotional products in bulk from Optima Bags, a factory in India since 1995. Search the wholesale catalog, price your quantity, upload your logo, see it on the product and get an optimabags.com checkout link.",
+  "version": "1.1.0",
+  "description": "Order custom-branded bags, apparel and promotional products in bulk from Optima Bags, a factory in India since 1995. Get gift ideas for an occasion, print designs with your names or hashtag, or a custom bag designed for you. Price your quantity, see your logo on the product and get an optimabags.com checkout link.",
   "author": {
     "name": "Optima Bags",
     "email": "info@optimabags.com",
@@ -21,9 +21,12 @@
     "tote bags",
     "promotional products",
     "corporate gifts",
+    "wedding favors",
+    "gift ideas",
     "merchandise",
     "logo",
     "mockup",
-    "bulk order"
+    "bulk order",
+    "custom design"
   ]
 }
